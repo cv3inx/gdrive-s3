@@ -1,0 +1,12 @@
+.git
+.github
+.env
+node_modules
+backend/target
+backend/data
+data
+frontend/build
+frontend/.svelte-kit
+docs
+*.md
+.DS_Store

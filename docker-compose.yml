@@ -1,0 +1,21 @@
+services:
+  gdrive-s3:
+    build: .
+    image: gdrive-s3:latest
+    container_name: gdrive-s3
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Dipaksa untuk container; nilai lain (PUBLIC_URL, APP_SECRET, dll) dari .env
+      S3_LISTEN: 0.0.0.0:9000
+      ADMIN_LISTEN: 0.0.0.0:9001
+      DATABASE_URL: sqlite:///app/data/gdrive-s3.db
+      FRONTEND_DIR: /app/frontend/build
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${S3_PORT:-9000}:9000" # S3 API
+      - "${BIND_HOST:-127.0.0.1}:${ADMIN_PORT:-9001}:9001" # Console
+    volumes:
+      - gdrive-s3-data:/app/data
+
+volumes:
+  gdrive-s3-data:
